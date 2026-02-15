@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #12100e;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+}
+
+.wildlife-gallery {
+  display: flex;
+  width: 90vw;
+  max-width: 1200px;
+  height: 70vh;
+  gap: 15px;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+.animal-card {
+  position: relative;
+  flex: 1;
+  border-radius: 30px;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+}
+
+.animal-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 15, 10, 0.95) 0%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+input:checked + .animal-card {
+  flex: 6;
+}
+
+input:checked + .animal-card::after {
+  opacity: 1;
+}
+
+.animal-info {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  color: #ffffff;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.5s ease;
+  pointer-events: none;
+}
+
+input:checked + .animal-card .animal-info {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+.animal-info h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f7e6d2; 
+}
+
+.animal-info p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  max-width: 400px;
+  font-weight: 400;
+  color: #d1bda5;
+}
+
+.animal-card .icon {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  transition: opacity 0.3s ease;
+}
+
+input:checked + .animal-card .icon {
+  opacity: 0;
+}
+
+@media (max-width: 768px) {
+  .wildlife-gallery {
+    flex-direction: column;
+    height: 90vh;
+  }
+  .animal-info {
+    left: 20px;
+    bottom: 20px;
+  }
+  .animal-info h2 {
+    font-size: 2rem;
+  }
+  .animal-card .icon {
+    left: 20px;
+    bottom: 50%;
+    transform: translateY(50%);
+  }
+}
